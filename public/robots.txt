@@ -1,0 +1,11 @@
+# Robots.txt for Jesus Emanuel Gomez Portfolio
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://jesusegomez.dev/sitemap.xml
+
+# Disallow specific paths if needed
+Disallow: /api/
+Disallow: /_next/
+Disallow: /admin/

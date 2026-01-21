@@ -1,0 +1,36 @@
+{
+  "name": "professional-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Portfolio profesional de Jesus Emanuel Gomez - Desarrollador Full-Stack especializado en React, Next.js, Angular y .NET",
+  "keywords": [
+    "portfolio",
+    "full-stack-developer",
+    "react",
+    "nextjs",
+    "angular",
+    "typescript",
+    "dotnet",
+    "web-development",
+    "jesus-emanuel-gomez"
+  ],
+  "author": {
+    "name": "Jesus Emanuel Gomez",
+    "email": "jesusegomez.dev@gmail.com",
+    "url": "https://jesusegomez.dev"
+  },
+  "homepage": "https://jesusegomez.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JesusEGomez/Portfolio"
+  },
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "lint": "eslint .",
+    "start": "next start",
+    "seo:check": "next build && next export",
+    "analyze": "ANALYZE=true npm run build"
+  }

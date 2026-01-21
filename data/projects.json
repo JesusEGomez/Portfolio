@@ -1,0 +1,58 @@
+[
+  {
+    "id": "freelance-portfolio",
+    "title": "CSArquitectura | Diseño y Construcción de Espacios Innovadores",
+    "shortDescription": "Desarrollo completo de portfolio con secciones informativas y dashboard administrativo",
+    "fullDescription": "Portfolio arquitectónico profesional con sistema de administración completo para gestión de contenido.",
+    "challenge": {
+      "description": "Un cliente del sector arquitectura y construcción necesitaba una presencia web profesional que reflejara la calidad de su trabajo.",
+      "requirements": [
+        "Portfolio interactivo de proyectos realizados",
+        "Sistema de administración para gestión de contenido",
+        "Diseño responsive para todos los dispositivos"
+      ]
+    },
+    "solution": {
+      "summary": "Se desarrolló una solución integral que combina un frontend elegante con un potente dashboard administrativo.",
+      "features": [
+        {
+          "title": "Frontend Profesional",
+          "items": [
+            "Diseño elegante adaptado al sector arquitectónico",
+            "Portfolio interactivo con galería de imágenes optimizada",
+            "Secciones informativas sobre servicios y metodología"
+          ]
+        },
+        {
+          "title": "Dashboard Administrativo",
+          "items": [
+            "Panel de control personalizado para gestión de contenido",
+            "Subida y organización de imágenes de proyectos",
+            "Editor intuitivo para actualizar información"
+          ]
+        }
+      ]
+    },
+    "learning": {
+      "challenges": [
+        "Colaboración directa con cliente para entender necesidades específicas",
+        "Sistema de gestión flexible adaptado a flujo de trabajo existente",
+        "Optimización de imágenes para carga rápida sin perder calidad",
+        "UX/UI especializada para sector construcción"
+      ],
+      "quote": "La comunicación constante con el cliente y la iteración basada en feedback real son fundamentales para entregar productos que verdaderamente satisfagan sus necesidades de negocio."
+    },
+    "tech": [
+      "Next.js",
+      "Payload CMS",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "TypeScript"
+    ],
+    "tags": ["fullstack"],
+    "repoUrl": "https://github.com/JesusEGomez/arquitectura",
+    "screenshots": ["/arquitecturaScreen.png?height=400&width=600"],
+    "role": "Desarrollador Full Stack",
+    "date": "2023-09"
+  }
+]

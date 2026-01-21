@@ -38,22 +38,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     notFound()
   }
 
-  // TypeScript now knows project is defined after the notFound() check
-  // Using non-null assertion since we've verified project exists
-
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'CreativeWork',
-    name: project!.title,
-    description: project!.shortDescription,
-    author: {
-      '@type': 'Person',
-      name: 'Alex Developer',
-    },
-    datePublished: project!.date,
-    keywords: project!.tech.join(', '),
-  }
-
   return (
     <main id="main-content" className="flex-1">
       <article className="container py-12 md:py-24">

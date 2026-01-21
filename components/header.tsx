@@ -4,11 +4,21 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useLocale } from '@/contexts/locale-context'
 import { Button } from '@/components/ui/button'
-import { Globe } from 'lucide-react'
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+  SheetClose,
+} from '@/components/ui/sheet'
+import { Globe, Menu } from 'lucide-react'
+import { useState } from 'react'
 
 export function Header() {
   const pathname = usePathname()
   const { t, locale, setLocale } = useLocale()
+  const [isOpen, setIsOpen] = useState(false)
 
   const navItems = [
     { href: '/', label: t.nav.home },
@@ -17,6 +27,10 @@ export function Header() {
     { href: '/resume', label: t.nav.resume },
     { href: '/contact', label: t.nav.contact },
   ]
+
+  const handleNavClick = () => {
+    setIsOpen(false)
+  }
 
   return (
     <>
@@ -39,7 +53,8 @@ export function Header() {
             {'<Developer />'}
           </Link>
 
-          <div className="flex items-center gap-8">
+          <div className="flex items-center gap-4">
+            {/* Desktop Navigation */}
             <ul className="hidden md:flex items-center gap-8">
               {navItems.map(item => (
                 <li key={item.href}>
@@ -57,6 +72,7 @@ export function Header() {
               ))}
             </ul>
 
+            {/* Language Toggle Button */}
             <Button
               variant="ghost"
               size="sm"
@@ -67,6 +83,60 @@ export function Header() {
               <Globe className="h-4 w-4" />
               {locale.toUpperCase()}
             </Button>
+
+            {/* Mobile Menu */}
+            <Sheet open={isOpen} onOpenChange={setIsOpen}>
+              <SheetTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="md:hidden"
+                  aria-label="Open menu"
+                >
+                  <Menu className="h-5 w-5" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-[280px] sm:w-[350px]">
+                <SheetHeader>
+                  <SheetTitle className="text-left">
+                    {'<Developer />'}
+                  </SheetTitle>
+                </SheetHeader>
+                <nav className="flex flex-col gap-4 mt-6">
+                  {navItems.map(item => (
+                    <SheetClose asChild key={item.href}>
+                      <Link
+                        href={item.href}
+                        onClick={handleNavClick}
+                        className={`text-left py-3 px-2 rounded-md transition-colors hover:bg-accent hover:text-accent-foreground ${
+                          pathname === item.href
+                            ? 'bg-accent text-accent-foreground font-medium'
+                            : 'text-muted-foreground'
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                    </SheetClose>
+                  ))}
+                  <div className="border-t pt-4 mt-4">
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => {
+                        setLocale(locale === 'en' ? 'es' : 'en')
+                        handleNavClick()
+                      }}
+                      className="w-full justify-start gap-2"
+                    >
+                      <Globe className="h-4 w-4" />
+                      {locale === 'en'
+                        ? 'Cambiar a Español'
+                        : 'Change to English'}
+                    </Button>
+                  </div>
+                </nav>
+              </SheetContent>
+            </Sheet>
           </div>
         </nav>
       </header>

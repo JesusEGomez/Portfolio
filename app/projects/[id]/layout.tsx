@@ -4,11 +4,12 @@ import { generateStructuredData } from '@/lib/seo'
 import projectsData from '@/data/projects.json'
 
 interface Props {
-  params: { id: string }
+  params: Promise<{ id: string }>
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const project = projectsData.find(p => p.id === params.id)
+  const { id } = await params
+  const project = projectsData.find(p => p.id === id)
 
   if (!project) {
     return {
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     }
   }
 
-  const projectUrl = `https://jesusegomez.dev/projects/${project.id}`
+  const projectUrl = `https://jesusegomez.dev/projects/${id}`
 
   return {
     title: `${project.title} - Proyecto de Desarrollo`,
@@ -37,22 +38,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: 'article',
       images: [
         {
-          url: `/projects/${project.id}-og.png`,
+          url: `/projects/${id}-og.png`,
           width: 1200,
           height: 630,
           alt: `${project.title} - Jesus Emanuel Gomez Project`,
         },
       ],
-      article: {
-        author: 'Jesus Emanuel Gomez',
-        publishedTime: new Date().toISOString(),
-        tags: project.tags,
-      },
     },
     twitter: {
       title: project.title,
       description: project.shortDescription,
-      images: [`/projects/${project.id}-og.png`],
+      images: [`/projects/${id}-og.png`],
     },
     alternates: {
       canonical: projectUrl,
@@ -71,9 +67,10 @@ export default async function ProjectLayout({
   params,
 }: {
   children: React.ReactNode
-  params: { id: string }
+  params: Promise<{ id: string }>
 }) {
-  const project = projectsData.find(p => p.id === params.id)
+  const { id } = await params
+  const project = projectsData.find(p => p.id === id)
 
   if (!project) {
     notFound()
